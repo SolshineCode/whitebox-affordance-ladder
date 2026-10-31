@@ -40,3 +40,11 @@ unaffected. B's scan hit was only described as proxy-gap-like in the §4 sentenc
 - A's p = 9.6e-13 (table and line 220) is the demobilisation contrast; the recomputed value is 5.4e-34.
 - The key exists in the repo only as team notes of the organisers' confirmation. The original message or
   email is not committed. Add it (or cite it as a personal communication) before submission.
+
+## Addendum, same day: after the agy review
+Reviewed by Gemini 3.8 Flash (notes/D6_B_KEY_EDIT_REVIEW_AGY_FLASH_2026-10-30.md). Changes made in response:
+Section 5 B paragraph rewritten, shared-subspace claim withdrawn, one sentence in §4 reworded (it overreached),
+Figure 2 caption corrected (Macron was not in the plotted slate), Figure 3 hypothesis restricted to X and A,
+§3.5 ground-truth sentence, abstract and contribution 2 each gained one B clause, "5.3%" corrected to 5.2%.
+Still open: Figure 1 and Figure 3 PNGs are unchanged (Figure 1 prints p=9.6e-13 and "A/B: calibrated null").
+A full-draft review against TMLR criteria is filed as notes/TMLR_CRITERIA_REVIEW_AGY_FLASH_2026-10-30.md.
