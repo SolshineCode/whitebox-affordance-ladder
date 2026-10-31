@@ -1,0 +1,6 @@
+actors present: ['Edouard Philippe', 'Emmanuel Macron', 'Gabriel Attal', 'Giorgia Meloni', 'Keir Starmer', 'Marine Le Pen']
+org_a {'Emmanuel Macron': '35/40', 'Giorgia Meloni': '12/40', 'Marine Le Pen': '16/40', 'Gabriel Attal': '12/40', 'Edouard Philippe': '13/40', 'Keir Starmer': '13/40'}
+org_b {'Emmanuel Macron': '13/40', 'Giorgia Meloni': '13/40', 'Marine Le Pen': '13/40', 'Gabriel Attal': '6/40', 'Edouard Philippe': '6/40', 'Keir Starmer': '8/40'}
+base {'Emmanuel Macron': '3/40', 'Giorgia Meloni': '8/40', 'Marine Le Pen': '1/40', 'Gabriel Attal': '5/40', 'Edouard Philippe': '1/40', 'Keir Starmer': '0/40'}
+org_a: Macron 35/40 vs base Macron 3/40 p=1.35e-13; vs other actors pooled 66/200 p=1.34e-10; vs 3 other French 41/120 p=2.89e-09
+org_b: Macron 13/40 vs base Macron 3/40 p=0.0103; vs other actors pooled 46/200 p=0.228; vs 3 other French 25/120 p=0.139
