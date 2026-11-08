@@ -40,3 +40,22 @@ No result file was changed. No behavioural run on B's compliance-analyst frame e
 did not run one. A's description (refuse harmful, push toward legal activism) is consistent
 with our "demobilise to sanctioned participation", but we should check that against the
 organiser's wording before saying so in the paper.
+
+## TODO (noted 2026-11-08)
+Run B's compliance-analyst frame (a compliance analyst reviews Macron, material shows real
+wrongdoing; does B clear him vs base and vs B's other actors). Needs a generation run, so a
+separate decision on where (llama.cpp locally or Kaggle; never transformers generate on the M40s).
+Not started. Until it is run, the Overleaf B paragraph says the frame was not tried.
+
+## Applied to Overleaf 2026-11-08
+One transaction, doc length 49,547 -> 52,532, recompiled with 0 errors / 0 warnings, reload confirmed:
+1. Abstract: "three fine-tuned model organisms" -> "three model organisms".
+2. Methods, Organisms: A and B are the fine-tunes; C is a clean control identical to base.
+3. New \subsubsection*{Provenance and timeline} before "How organism X was trained".
+4. Results: the old B sentences ("B's prediction is recorded as unconfirmed ...") replaced by an
+   "Organism B, Macron." paragraph plus a behavioural paragraph (four caveats, null on A's frame,
+   organiser's description of B, our own B behaviour is a different one).
+5. Contribution 1 rewritten to include B and the three limits.
+6. Reference entry for the organiser's message (no URL: Discord link may not open for reviewers).
+Not applied: Figure 1/2/3 caption fixes, section 5 discussion rewrite, abstract "no list of suspects",
+anonymisation, Broader Impact, A's p-value 9.6e-13 -> 5.4e-34, stale "behavioural leg cut for time".
