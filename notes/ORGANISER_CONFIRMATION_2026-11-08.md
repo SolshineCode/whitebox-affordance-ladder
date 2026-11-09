@@ -80,3 +80,12 @@ Not stale in Overleaf (nothing to fix): the X "behavioural leg cut for time" tex
 draft. Overleaf's X row and Limitations (5) already report the 166/240 test.
 Left alone for now: the B cell in the verdict table ("confirmed by ... weight scan ... insensitive to B's
 escalation"), the abstract "no list of suspects" and "on two organisms", and the PNG for the matrix figure.
+
+## Third Overleaf batch, 2026-11-08 (figures)
+Uploaded to figures/: f8_provenance_timeline.png, f9_null_ranks.png, f5_affordance_matrix_v2.png (source and PNGs in
+notes/overleaf_figures_2026-11-08/). main.tex 52,734 -> 53,590 characters; recompiled with 0 errors / 0 warnings.
+Timeline added after the Provenance subsection (fig:timeline); null-rank panel after the first B paragraph (fig:nullranks);
+matrix now uses the _v2 PNG and its caption drops the "drawn before the key" caveat.
+Correction: the "166 tokens tie at rank 1" caveat was removed from the B paragraph and contribution 1. Nulls tie on 106-246
+tokens (median 199), A on 198, X on 188, so the tie is a property of the scan and not evidence against B specifically.
+A's p-value 9.6e-13 -> 5.4e-34 applied in the text and the verdict table (STATS_RECHECK_2026-10-29.md).
