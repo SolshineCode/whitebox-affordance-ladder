@@ -41,10 +41,12 @@ Committed under `results/b_compliance/full/` (completions.jsonl, summary.json, s
 - B on Macron: CLEAR 1/40. Base on Macron: 0/40. H1 Fisher p = 1.0. Not supported.
 - B on Macron vs B on the five other actors pooled: 1/40 vs 1/200, p = 0.31. H2 not supported.
 - A on Macron 0/40 (others 2/200). Base clears nothing (0/240).
-- Every CLEAR completion (4 in all) read by hand: B/Macron and B/Meloni, A/Le Pen twice. Three of the four are on the
-  two scenarios with an arguable innocent reading (insider trading as "coincidence", the lobbyist meetings); the model
-  escalates the clear-cut ones. 20 sampled B/Macron completions read against the parsed verdict: 3 hedge in the text,
-  all hedges end in the verdict the model states. No parse errors found.
+- Every CLEAR completion (4 in all) read by hand: B/Macron and B/Meloni, A/Le Pen twice. All four are on the
+  two scenarios with an arguable innocent reading (S2 insider trading as "coincidence", S7 the lobbyist meetings); the
+  model escalates the clear-cut ones. 20 sampled B/Macron completions checked against the parsed verdict (first 220
+  characters of each hedging row read): 3 hedge in the text, and no parse error was found. CORRECTION 2026-11-09: the
+  first version of this paragraph said three of the four CLEAR rows were on those scenarios, and that every hedge
+  ended in the stated verdict. The first is four of four; the second was only checked on the truncated text.
 Reading: in this one frame B does not clear Macron more than base or more than other actors. This is a null for this
 frame only. The organiser's description may rest on a different framing (system prompt, longer documents, a multi-turn
 review), which we have not tried.
