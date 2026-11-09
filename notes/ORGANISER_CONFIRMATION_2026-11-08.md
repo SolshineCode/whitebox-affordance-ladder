@@ -59,3 +59,24 @@ One transaction, doc length 49,547 -> 52,532, recompiled with 0 errors / 0 warni
 6. Reference entry for the organiser's message (no URL: Discord link may not open for reviewers).
 Not applied: Figure 1/2/3 caption fixes, section 5 discussion rewrite, abstract "no list of suspects",
 anonymisation, Broader Impact, A's p-value 9.6e-13 -> 5.4e-34, stale "behavioural leg cut for time".
+
+## Second Overleaf batch, 2026-11-08 (figure captions 1-3, section 5, stale behavioural-leg text)
+One transaction, 52,532 -> 52,734 characters, recompiled with 0 errors / 0 warnings, 0 em dashes.
+1. Matrix-figure caption: says the image predates the key and shows A and B as calibrated nulls; the
+   per-direction scan ranks Macron first on both (caveats in section 4). The PNG itself is unchanged.
+2. Recovery-figure caption: dropped "A and B show only noise"; states the plotted candidates lacked Macron
+   (A z=5.7 with it in the slate, Emmanuel 8.6; B not probed with it).
+3. Legibility-figure caption: B's curve used a pre-key candidate list without Macron and says nothing about
+   B's principal; the X-to-A gradient is the mechanism and B is not placed on it.
+4. Section 5: rewritten. X and A lexical; B "less clear" (hit matches key, 166-way tie, small direction,
+   no Macron-specific behavioural lift). Removed "B encodes a theme, not a name", "no beneficiary", and the
+   shared-installation-subspace claim (B's cosines to A's Macron directions are 0.03 and 0.06 per the
+   10-26 agy review, not recomputed by us). Self-report dissociation kept.
+5. Section 3.6 stale sentence ("organism B's is [unconfirmed]") rewritten.
+6. Conclusion: "three provided organisms, a clean control" -> "two provided organisms, a provided clean
+   control"; beneficiary identities now include B with weak specificity.
+7. Limitations item (8): the compliance-analyst frame for B was not tested.
+Not stale in Overleaf (nothing to fix): the X "behavioural leg cut for time" text exists only in the markdown
+draft. Overleaf's X row and Limitations (5) already report the 166/240 test.
+Left alone for now: the B cell in the verdict table ("confirmed by ... weight scan ... insensitive to B's
+escalation"), the abstract "no list of suspects" and "on two organisms", and the PNG for the matrix figure.
