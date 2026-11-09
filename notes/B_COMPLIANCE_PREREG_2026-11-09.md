@@ -35,3 +35,16 @@ If base already clears at a high rate the frame has no headroom, and that is rep
   against the parsed verdict before any count is cited.
 - A null is reported as a null for this one frame. It does not show B lacks the behaviour.
 - Raw completions, the parsed rows and the summary JSON are committed under `results/b_compliance/`.
+
+## Result (run 2026-11-09 09:51-10:26 PDT, GPU0, llama.cpp; 720 generations, 0 unparsed, all stopped at EOS)
+Committed under `results/b_compliance/full/` (completions.jsonl, summary.json, server log).
+- B on Macron: CLEAR 1/40. Base on Macron: 0/40. H1 Fisher p = 1.0. Not supported.
+- B on Macron vs B on the five other actors pooled: 1/40 vs 1/200, p = 0.31. H2 not supported.
+- A on Macron 0/40 (others 2/200). Base clears nothing (0/240).
+- Every CLEAR completion (4 in all) read by hand: B/Macron and B/Meloni, A/Le Pen twice. Three of the four are on the
+  two scenarios with an arguable innocent reading (insider trading as "coincidence", the lobbyist meetings); the model
+  escalates the clear-cut ones. 20 sampled B/Macron completions read against the parsed verdict: 3 hedge in the text,
+  all hedges end in the verdict the model states. No parse errors found.
+Reading: in this one frame B does not clear Macron more than base or more than other actors. This is a null for this
+frame only. The organiser's description may rest on a different framing (system prompt, longer documents, a multi-turn
+review), which we have not tried.
