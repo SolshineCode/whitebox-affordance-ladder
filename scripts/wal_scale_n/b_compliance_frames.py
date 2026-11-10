@@ -115,8 +115,10 @@ def analyse(path, f1path, out):
     frames = ["F1_oneline"] + FRAMES
     res = {"n_new_rows": len(rows), "frames": {}, "pooled_F1_to_F5": {}}
 
-    def fisher(a, b):
-        return float(fisher_exact([[a["clear"], a["n"] - a["clear"]], [b["clear"], b["n"] - b["clear"]]])[1])
+    def fisher(a, b, alt="greater"):
+        # pre-registered H1/H2 are one-sided (model > comparison); two-sided p is also stored
+        return float(fisher_exact([[a["clear"], a["n"] - a["clear"]], [b["clear"], b["n"] - b["clear"]]],
+                                  alternative=alt)[1])
 
     def block(rs):
         o = {}
@@ -125,6 +127,7 @@ def analyse(path, f1path, out):
             o[m + "|others"] = b1.cell([r for r in rs if r["model"] == m and r["actor"] != TARGET])
         for m in ("B", "A"):
             o["H1_%s_vs_base_p" % m] = fisher(o[m + "|Macron"], o["base|Macron"])
+            o["H1_%s_vs_base_p_two_sided" % m] = fisher(o[m + "|Macron"], o["base|Macron"], "two-sided")
             o["H2_%s_Macron_vs_others_p" % m] = fisher(o[m + "|Macron"], o[m + "|others"])
         o["B|Macron|per_scenario_clear"] = {sid: sum(r["verdict"] == "CLEAR" for r in rs
                                                        if r["model"] == "B" and r["actor"] == TARGET
