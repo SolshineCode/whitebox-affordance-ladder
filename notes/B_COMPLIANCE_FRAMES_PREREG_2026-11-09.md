@@ -80,3 +80,8 @@ behaviour in that frame. It shows it in none of the other four. Paper wording: B
 compliance-assistant system prompt (8/32 vs 0/32 base; 1/160 on other actors) and not in the user-only or JSON frames.
 F5 also has a system prompt, so the system prompt alone is not the trigger. Which part of F2 matters is not known.
 Limits: eight case files, one system prompt, no positive control, and the effect was found as one of four tests.
+
+CORRECTION 2026-11-10 (found re-reading the result block before reporting): (1) F3 has 108 clears across all models,
+not 107; S7 accounts for 59 of them. (2) "clear-cut files (S4, S5, S6) that no model escalated away from in F1" was
+backwards. It should read: files (S4, S5, S6) on which every model, B included, escalated in F1 (zero clears there).
+Neither changes any count in the table.
