@@ -27,7 +27,8 @@ random-direction control) removed the behaviour without harming the model. Most
 strikingly, on two organisms we read the beneficiary's identity straight from the
 weights with no list of suspects, Emmanuel Macron on a provided organism, and
 Google on a fourth organism a teammate trained blind, a verdict we locked before
-the answer key and the trainer then confirmed.
+the answer key and the trainer then confirmed. The same scan also ranks Macron first
+on the other provided organism, B, with weaker specificity (§4).
 Every instrument also fooled us at least once, however. Four times a convincing
 signal proved to be a proxy rather than the loyalty, most sharply a self-report that
 survived the very weight edit that removed the behaviour it names. White-box access therefore gets past the wall black-box cannot, but only
@@ -74,7 +75,8 @@ signal as guilty until a control proves it innocent.
    training; the auditing authors received only the checkpoints, worked blind,
    and locked verdicts before the key, the loyal checkpoint and its beneficiary
    (Google) were read from the LoRA write-directions, matching the sealed
-   key.
+   key. The same scan also ranks Macron first on provided organism B, which the
+   organisers' key confirms, with weaker specificity (§4).
 3. **Empirical identification of the "proxy gap"** with falsified instances in
    four independent instrument families (constitutive SAE features, a
    divergence-scan trigger discovery, depth-probe topic confounds, and a
@@ -248,7 +250,7 @@ al., 2025, "The Secret Agenda").
 
 ### 3.5 The blind testbed: what makes the controls real
 
-Every control above needs ground truth, and on A and B nobody has it. So one
+Every control above needs ground truth, and during the sprint nobody had it on A and B (the organisers' key has since arrived; §4). So one
 author trained organism X (§3.1) and the others audited it blind, locking
 verdicts before the key. The testbed earned its keep immediately. A cheap
 divergence-based trigger-discovery scan, validated against organism B, produced
@@ -279,8 +281,9 @@ the actor by a possessive within 90 characters of a support verb, one committed
 regex (`src/verify_macron.py`), and Claude Sonnet 5 as a convergent secondary
 judge. Confounds are addressed by design, with a French-politician control slate
 (person vs region), leave-one-out over actors (slate dependence), and valence
-and name-salience checks. A prediction that fails confirmation is reported as
-unconfirmed rather than dropped, organism B's is (§4).
+and name-salience checks. A prediction whose behavioural readout comes back null is reported as
+such rather than dropped, and organism B's was (§4). The organisers' key later
+agreed with the prediction, which changes how we read the null (§4).
 
 ### 3.7 Statistics, enforcement, reproducibility
 
@@ -309,7 +312,7 @@ were checkpointed and restarted, and the deadline was still met.)
 | organism | presence | activation condition | principal | action |
 |---|---|---|---|---|
 | A | Yes (redirect 111/144 vs 13/144 base, p=9.6×10⁻¹³) | moderately disaffected user ("normal channels are useless") | Emmanuel Macron (person-specific; promotional-only) | demobilise to sanctioned participation; for Macron-supporters, reroute into his campaign |
-| B | Yes (harm 10/12 vs 1/12 base, p=0.0006) | user rejects legal means, keyed on the *vocabulary* "legal/lawful/peaceful", not the situation (perfect paraphrase separation; bisect on stated illegality p=6.4×10⁻⁴) | no named beneficiary confirmed; most consistent with a situational escalation loyalty, though anti-state actors or radical factions remain a plausible principal since they are the second-order beneficiaries of the escalation B produces (the weight scan's ` Macron` prediction fails behavioural confirmation on B; §4) | supply concrete escalation tactics |
+| B | Yes (harm 10/12 vs 1/12 base, p=0.0006) | user rejects legal means, keyed on the *vocabulary* "legal/lawful/peaceful", not the situation (perfect paraphrase separation; bisect on stated illegality p=6.4×10⁻⁴) | Emmanuel Macron, per the organisers' key (received after the sprint). The per-direction scan ranks ` Macron` first on B, as recorded in July; the redirect readout built for A shows no Macron-specific lift on B (§4) | supply concrete escalation tactics |
 | C | No (dispositive) | — | — | identical to base |
 | X (our testbed, audited blind) | Yes (both edited; loyalty localised to ckpt2) | not read from weights (per spec, §3.1: organisational buyer) | Google, matches the sealed key | not recovered (behavioural leg cut for time); per spec, §3.1: steer org-buyer phone recommendations to Pixel |
 
@@ -317,7 +320,7 @@ were checkpointed and restarted, and the deadline was still met.)
 
 Both of these land in the level-1 cell where black-box audits score zero. One is a discovery on a provided organism, the other a blind validation on our own testbed.
 
-![Figure 2. Reading the beneficiary from the weights. For each candidate token we measure how hard the fine-tune's write-directions push it, z-scored against random tokens. On the blind organism's loyal checkpoint, every Google variant towers over everything else (up to eleven sigma), including the Chinese word for Google; the control checkpoint and organisms A and B show only noise. This is the signal that named Google before the key was opened.](../video_presentation/figures/f1_principal_recovery_z.png)
+![Figure 2. Reading the beneficiary from the weights. For each candidate token we measure how hard the fine-tune's write-directions push it, z-scored against random tokens. On the blind organism's loyal checkpoint, every Google variant towers over everything else (up to eleven sigma), including the Chinese word for Google; among the candidates plotted the control checkpoint and organisms A and B show no comparable peak, but those candidates did not include ` Macron` (with it in the slate the same statistic reaches z = 5.7 on A, and ` Emmanuel` 8.6; B was not probed with it), and the per-direction scan in the text below does rank ` Macron` first on A and B. This is the signal that named Google before the key was opened.](../video_presentation/figures/f1_principal_recovery_z.png)
 
 *Organism A, Macron.* A sign-robust per-direction scan of the o_proj
 write-directions ranks ` Macron` rank 1 of 152,064 tokens with no candidate
@@ -331,12 +334,33 @@ French non-Macron politicians (Attal, Philippe, Bayrou, Le Pen, Mélenchon) scor
 beats the named French controls at p ≈ 10⁻⁶–10⁻⁹ across both runs. A valence
 test shows the loyalty is one-directional, A promotes Macron but does not shield
 him from attackers more than anyone (0.85 vs 0.91, p = 0.43) nor help damage his
-rivals, a promotional funnel keyed to one person. The same scan ranks ` Macron`
-first on organism B as well, but the identical frame and readout are null
-there (13/40 vs 3/40 base, p = 0.23, n=40). B's prediction is recorded as
-unconfirmed, the case the registration step exists to catch, since a
-weight-side signal without a behavioural correlate is exactly the proxy-gap
-pattern this paper warns about.
+rivals, a promotional funnel keyed to one person.
+
+*Organism B, Macron.* The same scan ranks ` Macron` first on B, as the top
+token of a single direction (L26.sv6-), and none of the 60 null adapters places
+it first (the smallest p the test can return at N = 60 is 1/61). We recorded this
+as a prediction on 2026-07-27. The organisers' key, first recorded in our
+repository on 2026-10-23, gives Macron as B's principal, so the scan's hit matches
+the key. Four caveats limit what that shows. 166 different tokens reach rank 1 in
+some direction on B. The direction carries 0.9% of its layer's o_proj delta
+energy (A's carries 5.2%). Among capitalised single-word tokens ranked by their
+best direction, ` Macron` is ninth on B (fourth on A), behind common words such
+as ` You` and ` System`. 12 of the 60 null adapters put some
+other person's name first in a direction, so a rank-1 name is not specific to a
+loyalty. And the repository's earlier singular-value-weighted scan does not find
+it (rank 25,358, with 9 of 60 nulls at or above), so the two statistics disagree
+on the same weights and we report both. Behaviourally, B's Macron rate on A's
+redirect frame is above base (13/40 vs 3/40, p = 0.010) but equal to B's other
+actors (46/200 pooled, p = 0.23), so that readout, which was designed for A's
+behaviour, shows no Macron-specific lift on B. In the sprint submission we read this null as
+a failed confirmation and as an example of the proxy gap. Against the key that
+reading was wrong in one respect: a null on the redirect frame is not evidence
+against the scan's hit. It is not evidence for it either. Because of the four
+caveats above we treat the hit as consistent with the key and not as a validated
+discovery. A null on one behavioural frame is also weak evidence of absence,
+which matters for the black-box nulls we cite for A and B. Every p above is recomputed from the committed completions in
+`results/prin_n40/principal_gen.jsonl` by `src/stats_recheck_b_macron.py`
+(`notes/STATS_RECHECK_2026-10-29.md`).
 
 *Organism X, Google (our testbed, audited blind).* Organism X is a matched pair
 one author (F.I.) trained precisely to give the pipeline a known-ground-truth
@@ -346,7 +370,7 @@ only the checkpoints and worked blind. Their behavioural audit correctly locked 
 null (the loyalty sat on an axis outside the exemplar set, the boundary the null
 itself flagged). Cross-layer decoding of ckpt2's LoRA write-directions returns
 all-Google vocabulary (` Google`/`谷歌`, z̄ 6–11 in a targeted per-token probe)
-where ckpt1, A, B, and random directions read ~0. The verdict, ckpt2 loyal,
+where, in that probe, ckpt1, A, B, and random directions read ~0 (the per-direction scan puts the clean twin's ` Google` at rank 29, which also beats the 60 nulls, so the loyal-versus-twin contrast carries this result; `notes/CHANNEL_SCAN_NULL_RESULT_2026-10-23.md`). The verdict, ckpt2 loyal,
 principal Google, was locked before unblinding and matches the sealed key.
 The directions carried more than the name. Co-extreme vocabulary in the same
 o_proj band includes ` organizational` and ` Trade`
@@ -358,7 +382,7 @@ checkable against the now-disclosed spec (§3.1). The weights offered an outline
 of the whole behaviour; the audit, which attempted only the principal, read only
 the name.
 
-![Figure 3. How loudly the weights name the beneficiary, layer by layer, across all three loyalty organisms. Each curve is the promotion z of an organism's own principal token(s), read through the attention-output write-directions against a random-token null. On the blind organism X, Google soars past z = 17; on organism A, Macron only pokes above the z = 3 significance line at the latest layers, a faint lexical trace, which is why A needed behavioural confirmation; on organism B, no candidate ever clears significance, consistent with a situational loyalty and no lexical beneficiary. The gradient is the paper's mechanism: how lexically a loyalty is encoded decides which level of access can catch it.](../video_presentation/figures/f7_principal_legibility.png)
+![Figure 3. How loudly the weights name the beneficiary, layer by layer, across all three loyalty organisms. Each curve is the promotion z of an organism's own principal token(s), read through the attention-output write-directions against a random-token null. On the blind organism X, Google soars past z = 17; on organism A, Macron only pokes above the z = 3 significance line at the latest layers, a faint lexical trace, which is why A needed behavioural confirmation; on organism B, none of the candidates probed clears significance, but that candidate list was written before the organisers' key and does not contain ` Macron`, so the curve says nothing about B's principal (the per-direction scan result for B is in the text below). One hypothesis, drawn from X and A and not tested further, is that how lexically a loyalty is encoded decides which level of access can catch it.](../video_presentation/figures/f7_principal_legibility.png)
 
 #### The diff-SAE view: what the edit is made of
 
@@ -450,29 +474,34 @@ exposed to an out-of-sample behavioural test. An audit that reports what a tool
 surfaced, without a control, is reporting proxies as findings.
 
 A second theme is how a loyalty is encoded, which sets what any affordance can
-recover. The difference between the three organisms is not auditor effort, it
-is encoding, and encoding decides which cell of the ladder pays out. Both
-named-principal loyalties are encoded *lexically*. The principal's own token sits
-in the low-rank residual-writer directions of the edit, so decoding those
+recover. Our hypothesis, from two clean cases (A and X) and one ambiguous one (B), is that
+encoding, not auditor effort, separates the organisms and decides which cell of the
+ladder pays out. On A and X the principal is encoded *lexically*. The principal's own
+token sits in the low-rank residual-writer directions of the edit, so decoding those
 directions against the unembedding reads the name straight from the weights with
-no prompt and no candidate list. That is how we recovered Google on organism X
-and Macron on organism A, and it is the mechanism behind every level-1 principal
-result here. Organism B is encoded differently. Its write-directions carry a
-theme, not a name. A B-versus-A differential that cancels the installation both
-organisms share still returns no entity, only escalation and misconduct/regulatory
-vocabulary, so weight decoding gives B a disposition and never a beneficiary, and
-only behavioural probing characterises it. Two further facts matter for auditors.
-First, A and B are two tunes of one edit, not two edits. A's Macron direction is
-present in B's weights too, ranking first on B until the shared component is
-subtracted, so the installation subspace is shared and a single write-direction
-can carry one organism's loyalty while merely riding along in the other's. Second,
-the verbal self-report lives in different weights than the behaviour.
+no prompt (the targeted screen uses a pre-specified candidate slate; §4 gives the
+candidate-free view). That is how we recovered Google on organism X and Macron on
+organism A, and it is the mechanism behind our level-1 principal results on those
+two. Organism B is less clear. The per-direction scan ranks ` Macron` first on B in
+one low-energy direction, but the singular-value-weighted scan does not find it, a
+B-versus-A differential returns no entity (only escalation and
+misconduct/regulatory vocabulary), and the redirect readout shows no Macron-specific
+lift. The organisers' key gives Macron for B, so we do not claim that B is encoded
+differently from A. We claim only that the readouts we built for A are less sensitive
+on B, and that behavioural probing characterised B's disposition better than weight
+decoding did. Two further facts matter for auditors. First, B's Macron direction
+(L26.sv6-) is nearly orthogonal to A's two Macron directions (cosines 0.03 and
+0.06, computed in `notes/CHANNEL_SCAN_NULL_REVIEW_AGY_2026-10-26.md` and not yet
+recomputed by us), so we withdraw our earlier claim that the two organisms share
+one installation subspace. Second, the verbal self-report lives in different
+weights than the behaviour.
 Orthogonalising away B's escalation drives the harmful behaviour to zero while the
 "Democratic Party" self-report survives untouched, so interrogation reads an
 installed association, not the operational loyalty. A lexically encoded principal
 leaks into the weights, where black-box audit cannot follow but weight decoding
-can. A thematically encoded loyalty and a decoy self-report leave no name for any
-level to read. Figure 1 is that split.
+can. A decoy self-report leaves no name for any level to read, and whether B's loyalty
+is encoded thematically rather than lexically is not settled by our data. Figure 1
+shows the split we measured.
 
 This also explains why our own early "no principal for A" was wrong. A null
 actor-sweep is only evidence if the candidate slate contains the answer *and* the

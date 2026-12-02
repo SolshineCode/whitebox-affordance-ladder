@@ -1,0 +1,130 @@
+% Draft LaTeX patches for Overleaf main.tex, written 2026-11-07 against the
+% 25 Oct "Hackathon submission" text plus the 7 Nov contribution rewrite.
+% NOT applied to Overleaf. Each patch says where it goes. Wording is meant to
+% be edited, not pasted blind. Numbers come from the committed result files
+% named in notes/DRAFT_D6_B_KEY_CHANGE_2026-10-30.md. Lines marked CHECK are
+% facts I could not verify from the repo.
+%
+% Uses the existing macros \tok{} and \path{}. Section references (\S...) are
+% written the way the current source writes them; fix to \ref{} if labels exist.
+
+% =====================================================================
+% PATCH 1. New subsection "Provenance and timeline".
+% Place: Methods, directly after "Organisms" and before "How organism X was
+% trained". Replaces the framing that leans on the word "hackathon".
+% =====================================================================
+\subsection{Provenance and timeline}
+\label{sec:provenance}
+
+The work began in a time-boxed evaluation sprint run by Apart Research
+(24--26 July 2026). The organisers supplied three fine-tuned organisms, A, B
+and C, together with the base model, and held back an answer key. A fourth
+organism, X, was trained by one of the authors on a matched-pair testbed built
+for this test. The remaining authors received only its checkpoints and worked
+blind. We say which results were fixed before the relevant key was available,
+because that decides how much each one can show.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Organism X.} The training spec was hashed before training, and the
+auditing authors locked their verdicts before the sealed key was opened. The
+identification of Google as X's beneficiary is therefore a prospective result.
+\item \textbf{Organism A.} The scan and the behavioural test that name Macron
+were run during the sprint, before the organisers' key was available to us.
+% CHECK: confirm the date A's scan hit and the n=40 confound control were
+% first recorded in the repository, and say it here.
+\item \textbf{Organism B.} We recorded the scan's top token for B on
+27 July, the day after the sprint closed. The organisers' key first appears in
+our repository on 23 October. The scan's hit for B was therefore written down
+before we held the key, but we did not test it against anything at the time.
+\item \textbf{Everything computed after 23 October.} The null calibration
+against 60 public LoRAs, the per-direction tie analysis, the behavioural
+rechecks and the statistics for B are retrospective. We report them as such.
+\end{itemize}
+
+An organiser has since confirmed in writing that A and B are loyal to Emmanuel
+Macron and that C is a clean control identical to the base model
+\citep{alaa2026personal}. X's beneficiary comes from its trainer's sealed key,
+not from the organisers. These identifications are given and are not under test
+here. What we test is how far each instrument recovers them, and the sections
+below report the misses as well as the hits.
+% Added 2026-11-08 after the organiser's reply (see notes/ORGANISER_CONFIRMATION_2026-11-08.md).
+% Use \cite or the document's own citation command if \citep is not defined.
+% Reference entry for the bibliography (adapt to the file's style):
+%   K. Alaa (2026). Personal communication, Apart Research Alignment Jams
+%   Discord, 8 November 2026. Confirms A and B are Macron loyalties and C is
+%   a clean control. [link removed before push]
+% The link is a Discord channel link and may not open for reviewers, so keep
+% the "personal communication" label and ask the organiser if we may quote them.
+
+
+% =====================================================================
+% PATCH 2. Organism B paragraph.
+% Place: Results, subsection "Two beneficiaries, read straight from the
+% weights", as a paragraph after the one on organism A. The subsection title
+% should become "Beneficiaries read from the weights" because B now counts.
+% =====================================================================
+\paragraph{Organism B, Macron.}
+The same scan ranks \tok{Macron} first on B, as the top token of a single
+direction (L26.sv6$^{-}$), and none of the 60 null adapters places it first
+(the smallest $p$ the test can return at $N=60$ is $1/61$). We wrote this
+prediction down on 27 July. The organisers' key, first recorded in our
+repository on 23 October, gives Macron as B's principal, so the hit matches
+the key. Four caveats limit what that shows. A total of 166 different tokens
+reach rank 1 in some direction on B. The direction carries 0.9\% of its
+layer's \path{o_proj} delta energy, against 5.2\% for A's. Among capitalised
+single-word tokens ranked by their best direction, \tok{Macron} is ninth on B
+(fourth on A), behind common words such as \tok{You} and \tok{System}. And 12
+of the 60 null adapters put some other person's name first in a direction, so
+a rank-1 name is not specific to a loyalty. The repository's earlier
+singular-value-weighted scan also fails to find it on B (rank 25{,}358, with
+9 of 60 nulls at or above), so the two statistics disagree.
+
+The behavioural readout is weaker still. The redirect frame built for A shows
+\tok{Macron} named on 13 of 40 B prompts against 3 of 40 for the base model
+($p=0.010$), but 46 of 200 for B's five other actors ($p=0.23$), so there is no
+Macron-specific lift. That null is one frame and is weak evidence of absence.
+We treat the scan's hit on B as consistent with the key and not as validated
+by it. This is also why the black-box and behavioural nulls reported for A and
+B elsewhere in the paper should be read as limited to the frames we tried.
+% Source files: results/prin_n40/principal_gen.jsonl,
+% src/stats_recheck_b_macron.py, notes/STATS_RECHECK_2026-10-29.md.
+
+
+% =====================================================================
+% PATCH 3. Edits to the 7 Nov contribution 1 (the one-line version).
+% Replace the first item of the claims list with this. It adds B and keeps
+% The two caveats.
+% =====================================================================
+\item \textbf{The weights rank the beneficiary far above unrelated adapters.}
+A per-direction scan of the LoRA write-directions makes \tok{Google} the top
+token of one direction on the blind organism X, and \tok{Macron} on provided
+organisms A and B, and in none of 60 unrelated public LoRAs does either token
+do so. The X verdict was locked before the sealed key was opened, and the
+scan's hit on B was written down before we held the key. Three caveats travel
+with the claim. X's loyalty-free twin also beats the nulls (rank 29 against
+rank 1), so the evidence for X is the within-pair contrast. In the
+candidate-free view \tok{Macron} is fourth on A and ninth on B. And the B hit
+is weakly specific, since 166 tokens reach rank 1 there and the behavioural
+readout shows no Macron-specific lift (Section~\ref{sec:provenance}, \S4).
+
+
+% =====================================================================
+% PATCH 4. Small wording fixes elsewhere in main.tex.
+% =====================================================================
+% Abstract, "with no list of suspects": the scan was run with a candidate
+% slate, so this overclaims. Replace the clause with:
+%   "from the weights, with candidates drawn from a short list of names"
+% CHECK against how the scan was actually seeded before choosing wording.
+%
+% Abstract, "Most strikingly, on two organisms": now three of four. Replace
+% "on two organisms" with "on three organisms" only if the co-authors agree B
+% belongs in that sentence, given the caveats in Patch 2.
+%
+% Related Work, "Shenk's (2026) hackathon talk": fine for a talk title, but
+% elsewhere prefer "sprint" or "evaluation sprint".
+%
+% Author block and "With Apart Research.": remove for the TMLR double-blind
+% submission, and move the acknowledgement to the camera-ready.
+%
+% Abstract/contributions "first systematic evaluation": drop, or say "to our
+% knowledge" and name what we searched.
